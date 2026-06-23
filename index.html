@@ -699,44 +699,36 @@ function loadData() {
 
 // ── FUNNEL ──
 function renderFunnel(rows) {
-  // Checks pro KZ zählen
-  var kzChecks = {};
-  var kzBestEvent = {};
-  var rank = { opened:1, checked:2, booked:3 };
+  // Echte Event-Zählung — jede Row zählt für sich
+  var opened  = rows.filter(function(r){ return r.event==='opened';  }).length;
+  var checked = rows.filter(function(r){ return r.event==='checked'; }).length;
+  var booked  = rows.filter(function(r){ return r.event==='booked';  }).length;
 
-  rows.forEach(function(r) {
-    var kz = r.kennzeichen;
-    kzChecks[kz] = (kzChecks[kz] || 0) + 1;
-    if (!kzBestEvent[kz] || rank[r.event] > rank[kzBestEvent[kz]]) {
-      kzBestEvent[kz] = r.event;
-    }
-  });
+  // Wiederkehrende: KZ die mehr als 1 Row haben (egal welches Event)
+  var kzCount = {};
+  rows.forEach(function(r){ kzCount[r.kennzeichen] = (kzCount[r.kennzeichen]||0)+1; });
+  var repeat = Object.keys(kzCount).filter(function(kz){ return kzCount[kz]>1; }).length;
 
-  var opened=0, checked=0, booked=0, repeat=0;
-  Object.keys(kzBestEvent).forEach(function(kz) {
-    var ev = kzBestEvent[kz];
-    if (ev==='opened')  opened++;
-    if (ev==='checked') { opened++; checked++; }
-    if (ev==='booked')  { opened++; checked++; booked++; }
-    if (kzChecks[kz] > 1) repeat++;
-  });
+  // Basis für Conversion-Rate: größte Stufe als Referenz
+  var topOfFunnel = Math.max(opened, checked, booked, 1);
 
-  var total = opened || 1;
   set('cntOpened',  opened);
   set('cntChecked', checked);
   set('cntBooked',  booked);
   set('cntRepeat',  repeat);
 
-  var rC = Math.round(checked/total*100);
-  var rB = checked > 0 ? Math.round(booked/checked*100) : 0;
-  var rR = Math.round(repeat/total*100);
+  // Raten nur anzeigen wenn Bezugsgröße vorhanden
+  var rC = opened  > 0 ? Math.round(checked/opened*100)  : '–';
+  var rB = checked > 0 ? Math.round(booked/checked*100)  : '–';
 
-  setRate('rateChecked', rC);
-  setRate('rateBooked',  rB);
+  document.getElementById('rateChecked').textContent = typeof rC==='number' ? rC+' %' : '–';
+  document.getElementById('rateChecked').className = 'funnel-rate' + (typeof rC==='number' && rC>=40 ? ' good' : '');
+  document.getElementById('rateBooked').textContent  = typeof rB==='number' ? rB+' %' : '–';
+  document.getElementById('rateBooked').className  = 'funnel-rate' + (typeof rB==='number' && rB>=30 ? ' good' : '');
 
-  pct('barChecked', checked/total*100);
-  pct('barBooked',  booked/total*100);
-  pct('barRepeat',  repeat/total*100);
+  pct('barChecked', checked/topOfFunnel*100);
+  pct('barBooked',  booked/topOfFunnel*100);
+  pct('barRepeat',  repeat/Math.max(Object.keys(kzCount).length,1)*100);
 }
 
 function set(id, val) { document.getElementById(id).textContent = val; }
