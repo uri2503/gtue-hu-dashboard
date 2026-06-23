@@ -3,83 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HU-Check · Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<title>HU-Check · Partner Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:       #0d1117;
-    --surface:  #161b22;
-    --border:   #21262d;
     --red:      #E3001B;
-    --red-dim:  rgba(227,0,27,0.12);
-    --green:    #2ea043;
-    --amber:    #d29922;
-    --text:     #e6edf3;
-    --sub:      #7d8590;
-    --mono:     'Space Grotesk', monospace;
+    --red-dk:   #b5001a;
+    --red-dim:  rgba(227,0,27,0.08);
+    --red-border: rgba(227,0,27,0.2);
+    --dark:     #1a1a1a;
+    --surface:  #ffffff;
+    --bg:       #f5f5f5;
+    --border:   #e0e0e0;
+    --text:     #2a2a2a;
+    --sub:      #6a6a6a;
+    --gray:     #9D9D9D;
+    --green:    #2d8c5f;
+    --amber:    #c8870a;
+    --green-dim: rgba(45,140,95,0.1);
+    --amber-dim: rgba(200,135,10,0.1);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Source Sans 3', sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     font-size: 14px;
+    -webkit-font-smoothing: antialiased;
   }
 
   /* ── HEADER ── */
   .hdr {
-    border-bottom: 1px solid var(--border);
-    padding: 0 32px;
-    height: 56px;
+    background: #fff;
+    border-bottom: 3px solid var(--red);
+    padding: 0 40px;
+    height: 72px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     position: sticky;
     top: 0;
-    background: var(--bg);
     z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
   }
 
   .hdr-left {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 20px;
   }
 
   .hdr-logo {
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: 15px;
-    color: var(--text);
-    letter-spacing: -0.02em;
+    height: 44px;
+    width: auto;
+    display: block;
   }
-
-  .hdr-logo span { color: var(--red); }
 
   .hdr-sep {
     width: 1px;
-    height: 20px;
+    height: 32px;
     background: var(--border);
   }
 
-  .hdr-station {
-    font-size: 13px;
-    color: var(--sub);
-    font-weight: 500;
+  .hdr-info { line-height: 1.4; }
+
+  .hdr-info strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark);
   }
 
-  .hdr-station strong {
-    color: var(--text);
-    font-weight: 600;
+  .hdr-info span {
+    font-size: 13px;
+    color: var(--sub);
   }
 
   .hdr-right {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
+  }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--green-dim);
+    border: 1px solid rgba(45,140,95,0.25);
+    padding: 6px 14px;
+    border-radius: 20px;
   }
 
   .live-dot {
@@ -91,131 +107,188 @@
   }
 
   @keyframes pulse {
-    0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(46,160,67,0.4); }
-    50% { opacity: 0.7; box-shadow: 0 0 0 4px rgba(46,160,67,0); }
+    0%,100% { opacity:1; box-shadow: 0 0 0 0 rgba(45,140,95,0.4); }
+    50%      { opacity:0.7; box-shadow: 0 0 0 4px rgba(45,140,95,0); }
   }
 
   .live-label {
     font-size: 12px;
+    font-weight: 700;
     color: var(--green);
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
   .btn-refresh {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--sub);
-    font-size: 12px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 500;
-    padding: 6px 14px;
+    background: var(--red);
+    border: none;
+    color: #fff;
+    font-size: 13px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 700;
+    padding: 8px 18px;
     cursor: pointer;
-    border-radius: 6px;
-    transition: color 0.15s, border-color 0.15s;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background 0.15s;
   }
 
-  .btn-refresh:hover { color: var(--text); border-color: var(--sub); }
+  .btn-refresh:hover { background: var(--red-dk); }
 
-  /* ── LAYOUT ── */
+  /* ── HERO STRIP ── */
+  .hero-strip {
+    background: var(--dark);
+    padding: 28px 40px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-strip::before {
+    content: 'GTÜ';
+    position: absolute;
+    right: -10px;
+    top: -20px;
+    font-size: 160px;
+    font-weight: 900;
+    color: rgba(227,0,27,0.05);
+    line-height: 1;
+    pointer-events: none;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  .hero-strip::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--red);
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .hero-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .hero-title em { font-style: italic; color: var(--red); }
+
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+
+  .hero-meta {
+    text-align: right;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.8;
+    flex-shrink: 0;
+  }
+
+  .hero-meta strong { color: rgba(255,255,255,0.65); }
+
+  /* ── MAIN ── */
   .main {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 32px 32px 64px;
+    padding: 32px 40px 64px;
   }
 
   /* ── FUNNEL ── */
   .funnel-row {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 32px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
   }
 
   .funnel-card {
     background: var(--surface);
-    padding: 28px 24px 24px;
+    border: 1px solid var(--border);
+    padding: 24px 20px 20px;
     position: relative;
+    border-top: 3px solid var(--border);
   }
+
+  .funnel-card.highlight { border-top-color: var(--red); }
 
   .funnel-label {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--sub);
-    margin-bottom: 14px;
+    color: var(--gray);
+    margin-bottom: 12px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
   }
 
-  .funnel-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-  }
-
-  .funnel-dot.opened { background: var(--sub); }
+  .funnel-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .funnel-dot.opened  { background: var(--gray); }
   .funnel-dot.checked { background: var(--amber); }
-  .funnel-dot.booked { background: var(--green); }
+  .funnel-dot.booked  { background: var(--green); }
+  .funnel-dot.repeat  { background: var(--red); }
 
   .funnel-num {
-    font-family: var(--mono);
-    font-size: 48px;
-    font-weight: 700;
+    font-family: 'Source Serif 4', serif;
+    font-size: 52px;
+    font-weight: 600;
     line-height: 1;
-    color: var(--text);
-    margin-bottom: 6px;
-    letter-spacing: -0.02em;
+    color: var(--dark);
+    margin-bottom: 4px;
   }
 
-  .funnel-sub {
-    font-size: 12px;
-    color: var(--sub);
-  }
+  .funnel-card.highlight .funnel-num { color: var(--red); }
+
+  .funnel-sub { font-size: 12px; color: var(--sub); margin-bottom: 14px; }
 
   .funnel-rate {
     position: absolute;
-    top: 28px;
-    right: 24px;
-    font-family: var(--mono);
+    top: 24px;
+    right: 20px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--sub);
   }
 
   .funnel-rate.good { color: var(--green); }
 
-  /* Conversion bar */
   .conv-bar-wrap {
-    margin-top: 12px;
     height: 3px;
     background: var(--border);
-    border-radius: 2px;
     overflow: hidden;
   }
 
   .conv-bar {
     height: 100%;
-    border-radius: 2px;
     transition: width 0.8s cubic-bezier(0.16,1,0.3,1);
   }
 
-  .conv-bar.opened { background: var(--sub); }
+  .conv-bar.opened  { background: var(--gray); }
   .conv-bar.checked { background: var(--amber); }
-  .conv-bar.booked { background: var(--green); }
+  .conv-bar.booked  { background: var(--green); }
+  .conv-bar.repeat  { background: var(--red); }
 
   /* ── ZWEI SPALTEN ── */
   .two-col {
     display: grid;
-    grid-template-columns: 1fr 360px;
-    gap: 24px;
+    grid-template-columns: 1fr 340px;
+    gap: 20px;
     align-items: start;
   }
 
@@ -223,25 +296,24 @@
   .section {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
   .section-head {
-    padding: 16px 20px;
+    padding: 14px 20px;
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    background: #fafafa;
   }
 
   .section-title {
-    font-family: var(--mono);
     font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
   }
 
   .section-count {
@@ -249,9 +321,33 @@
     color: var(--sub);
     background: var(--border);
     padding: 2px 8px;
-    border-radius: 10px;
-    font-weight: 500;
+    font-weight: 600;
   }
+
+  /* ── FILTER ── */
+  .filter-bar {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .filter-btn {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border: none;
+    border-right: 1px solid var(--border);
+    background: transparent;
+    color: var(--sub);
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    transition: all 0.15s;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .filter-btn:hover { background: var(--bg); color: var(--dark); }
+  .filter-btn.active { background: var(--red-dim); color: var(--red); border-bottom: 2px solid var(--red); }
 
   /* ── LEADS TABELLE ── */
   .leads-table {
@@ -262,12 +358,13 @@
   .leads-table th {
     text-align: left;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--sub);
+    color: var(--gray);
     padding: 10px 20px;
     border-bottom: 1px solid var(--border);
+    background: #fafafa;
   }
 
   .leads-table td {
@@ -278,47 +375,58 @@
   }
 
   .leads-table tr:last-child td { border-bottom: none; }
-
-  .leads-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .leads-table tr:hover td { background: var(--red-dim); }
 
   .kz-badge {
-    font-family: var(--mono);
+    font-family: 'Source Sans 3', sans-serif;
     font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-    background: var(--border);
+    font-weight: 900;
+    color: var(--dark);
+    background: var(--bg);
+    border: 1px solid var(--border);
     padding: 3px 8px;
-    border-radius: 4px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     display: inline-block;
   }
+
+  .checks-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--border);
+    color: var(--sub);
+  }
+
+  .checks-badge.warm  { background: var(--amber-dim); color: var(--amber); }
+  .checks-badge.hot   { background: var(--red-dim);   color: var(--red); border: 1px solid var(--red-border); }
 
   .event-pill {
     display: inline-flex;
     align-items: center;
     gap: 5px;
     font-size: 11px;
-    font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 10px;
-    letter-spacing: 0.04em;
+    font-weight: 700;
+    padding: 3px 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
-  .event-pill.opened  { background: rgba(125,133,144,0.15); color: var(--sub); }
-  .event-pill.checked { background: rgba(210,153,34,0.15);  color: var(--amber); }
-  .event-pill.booked  { background: rgba(46,160,67,0.15);   color: var(--green); }
+  .event-pill.opened  { background: #f0f0f0;          color: var(--gray); }
+  .event-pill.checked { background: var(--amber-dim); color: var(--amber); }
+  .event-pill.booked  { background: var(--green-dim); color: var(--green); }
 
-  .time-col { color: var(--sub); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .time-col { color: var(--sub); font-size: 12px; }
 
-  .hu-col { color: var(--sub); font-size: 12px; }
-  .hu-col.bald { color: var(--amber); font-weight: 600; }
-  .hu-col.jetzt { color: var(--red); font-weight: 600; }
+  .hu-col { font-size: 12px; color: var(--sub); }
+  .hu-col.bald  { color: var(--amber); font-weight: 700; }
+  .hu-col.jetzt { color: var(--red);   font-weight: 700; }
 
-  /* ── HU ZEITSTRAHL ── */
-  .timeline-list {
-    padding: 0;
-  }
-
+  /* ── TIMELINE ── */
   .timeline-item {
     display: flex;
     align-items: center;
@@ -328,13 +436,13 @@
   }
 
   .timeline-item:last-child { border-bottom: none; }
+  .timeline-item:hover { background: var(--red-dim); }
 
   .tl-month {
-    font-family: var(--mono);
     font-size: 12px;
     font-weight: 700;
     color: var(--sub);
-    width: 56px;
+    width: 52px;
     flex-shrink: 0;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -342,144 +450,159 @@
 
   .tl-bar-wrap {
     flex: 1;
-    height: 6px;
+    height: 5px;
     background: var(--border);
-    border-radius: 3px;
     overflow: hidden;
   }
 
   .tl-bar {
     height: 100%;
-    border-radius: 3px;
     background: var(--red);
     transition: width 0.6s ease;
     min-width: 4px;
   }
 
   .tl-count {
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
     width: 20px;
     text-align: right;
     flex-shrink: 0;
   }
 
-  /* ── LEER / FEHLER ── */
+  /* ── EMPTY / ERROR ── */
   .empty-state {
-    padding: 48px 20px;
+    padding: 40px 20px;
     text-align: center;
-    color: var(--sub);
+    color: var(--gray);
     font-size: 13px;
   }
 
-  .empty-state .empty-icon { font-size: 32px; margin-bottom: 12px; }
+  .empty-icon { font-size: 28px; margin-bottom: 10px; }
 
   .error-banner {
     background: var(--red-dim);
-    border: 1px solid rgba(227,0,27,0.25);
-    border-radius: 8px;
-    padding: 14px 18px;
+    border-left: 4px solid var(--red);
+    padding: 12px 16px;
     font-size: 13px;
-    color: #ff6b7a;
-    margin-bottom: 24px;
+    color: var(--red-dk);
+    margin-bottom: 20px;
     display: none;
   }
 
-  /* ── LOADING ── */
-  .skeleton {
-    background: linear-gradient(90deg, var(--border) 25%, var(--surface) 50%, var(--border) 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.4s infinite;
-    border-radius: 4px;
-    display: inline-block;
-  }
-
-  @keyframes shimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
-
-  /* ── FILTER BAR ── */
-  .filter-bar {
+  /* ── FOOTER ── */
+  .dash-footer {
+    border-top: 1px solid var(--border);
+    padding: 16px 40px;
     display: flex;
-    gap: 8px;
-    padding: 12px 20px;
-    border-bottom: 1px solid var(--border);
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    margin-top: 40px;
   }
 
-  .filter-btn {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 5px 12px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--sub);
-    cursor: pointer;
-    font-family: 'Inter', sans-serif;
-    transition: all 0.15s;
+  .dash-footer img { height: 28px; opacity: 0.5; }
+
+  .dash-footer-text {
+    font-size: 11px;
+    color: var(--gray);
   }
 
-  .filter-btn:hover { color: var(--text); border-color: var(--sub); }
-  .filter-btn.active { background: var(--red-dim); color: var(--red); border-color: rgba(227,0,27,0.3); }
+  .dash-footer-powered {
+    font-size: 11px;
+    color: var(--gray);
+    text-align: right;
+  }
 
-  @media (max-width: 760px) {
-    .hdr { padding: 0 16px; }
+  .dash-footer-powered span { color: var(--red); font-weight: 700; }
+
+  @media (max-width: 800px) {
+    .hdr { padding: 0 16px; height: 60px; }
+    .hdr-logo { height: 34px; }
+    .hero-strip { padding: 20px 16px; }
     .main { padding: 20px 16px 48px; }
-    .funnel-row { grid-template-columns: 1fr; }
+    .funnel-row { grid-template-columns: 1fr 1fr; gap: 10px; }
     .two-col { grid-template-columns: 1fr; }
-    .funnel-num { font-size: 36px; }
+    .funnel-num { font-size: 40px; }
+    .hero-meta { display: none; }
+    .dash-footer { flex-direction: column; gap: 8px; padding: 16px; }
   }
 </style>
 </head>
 <body>
 
+<!-- HEADER -->
 <header class="hdr">
   <div class="hdr-left">
-    <div class="hdr-logo">HU<span>·</span>Check</div>
+    <img src="https://uri2503.github.io/auto_check_hu/gtue-logo.jpeg" alt="GTÜ" class="hdr-logo">
     <div class="hdr-sep"></div>
-    <div class="hdr-station" id="stationLabel">Wird geladen …</div>
+    <div class="hdr-info">
+      <strong id="stationName">Wird geladen …</strong>
+      <span>Partner-Dashboard · HU-Vorab-Check</span>
+    </div>
   </div>
   <div class="hdr-right">
-    <div class="live-dot"></div>
-    <div class="live-label">Live</div>
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      <div class="live-label">Live</div>
+    </div>
     <button class="btn-refresh" onclick="loadData()">↻ Aktualisieren</button>
   </div>
 </header>
+
+<!-- HERO STRIP -->
+<div class="hero-strip">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-title">Conversion-<em>Übersicht</em></div>
+      <div class="hero-sub">Alle Aktivitäten Ihrer Kunden im HU-Vorab-Check auf einen Blick.</div>
+    </div>
+    <div class="hero-meta">
+      <strong id="lastUpdate">–</strong><br>
+      Letztes Update<br>
+      Auto-Refresh alle 60 s
+    </div>
+  </div>
+</div>
 
 <main class="main">
 
   <div class="error-banner" id="errorBanner"></div>
 
   <!-- FUNNEL -->
-  <div class="funnel-row" id="funnelRow">
+  <div class="funnel-row">
     <div class="funnel-card">
       <div class="funnel-label"><span class="funnel-dot opened"></span>Geöffnet</div>
-      <div class="funnel-num" id="cntOpened"><span class="skeleton" style="width:40px;height:48px;">&nbsp;</span></div>
+      <div class="funnel-num" id="cntOpened">–</div>
       <div class="funnel-sub">Check gestartet</div>
       <div class="conv-bar-wrap"><div class="conv-bar opened" id="barOpened" style="width:100%"></div></div>
     </div>
     <div class="funnel-card">
       <div class="funnel-label"><span class="funnel-dot checked"></span>Abgeschlossen</div>
-      <div class="funnel-rate" id="rateChecked">—</div>
-      <div class="funnel-num" id="cntChecked"><span class="skeleton" style="width:40px;height:48px;">&nbsp;</span></div>
+      <div class="funnel-rate" id="rateChecked">–</div>
+      <div class="funnel-num" id="cntChecked">–</div>
       <div class="funnel-sub">KI-Auswertung erhalten</div>
       <div class="conv-bar-wrap"><div class="conv-bar checked" id="barChecked" style="width:0%"></div></div>
     </div>
     <div class="funnel-card">
       <div class="funnel-label"><span class="funnel-dot booked"></span>Terminanfrage</div>
-      <div class="funnel-rate" id="rateBooked">—</div>
-      <div class="funnel-num" id="cntBooked"><span class="skeleton" style="width:40px;height:48px;">&nbsp;</span></div>
+      <div class="funnel-rate" id="rateBooked">–</div>
+      <div class="funnel-num" id="cntBooked">–</div>
       <div class="funnel-sub">WhatsApp-Button geklickt</div>
       <div class="conv-bar-wrap"><div class="conv-bar booked" id="barBooked" style="width:0%"></div></div>
+    </div>
+    <div class="funnel-card highlight">
+      <div class="funnel-label"><span class="funnel-dot repeat"></span>Wiederkehrend</div>
+      <div class="funnel-num" id="cntRepeat">–</div>
+      <div class="funnel-sub">KZ mit &gt; 1 Check</div>
+      <div class="conv-bar-wrap"><div class="conv-bar repeat" id="barRepeat" style="width:0%"></div></div>
     </div>
   </div>
 
   <div class="two-col">
 
-    <!-- LINKE SPALTE: Leads -->
+    <!-- LINKS: Leads -->
     <div>
       <div class="section">
         <div class="section-head">
@@ -487,10 +610,10 @@
           <div class="section-count" id="leadsCount">–</div>
         </div>
         <div class="filter-bar">
-          <button class="filter-btn active" onclick="setFilter('all', this)">Alle</button>
-          <button class="filter-btn" onclick="setFilter('opened', this)">Geöffnet</button>
-          <button class="filter-btn" onclick="setFilter('checked', this)">Abgeschlossen</button>
-          <button class="filter-btn" onclick="setFilter('booked', this)">Terminanfrage</button>
+          <button class="filter-btn active" onclick="setFilter('all',this)">Alle</button>
+          <button class="filter-btn" onclick="setFilter('opened',this)">Geöffnet</button>
+          <button class="filter-btn" onclick="setFilter('checked',this)">Abgeschlossen</button>
+          <button class="filter-btn" onclick="setFilter('booked',this)">Terminanfrage</button>
         </div>
         <div id="leadsBody">
           <div class="empty-state"><div class="empty-icon">⏳</div>Daten werden geladen …</div>
@@ -498,15 +621,25 @@
       </div>
     </div>
 
-    <!-- RECHTE SPALTE: HU-Zeitstrahl -->
+    <!-- RECHTS: Timeline + Top-KZ -->
     <div>
       <div class="section">
         <div class="section-head">
           <div class="section-title">HU-Fälligkeiten</div>
           <div class="section-count" id="huCount">–</div>
         </div>
-        <div class="timeline-list" id="timelineBody">
-          <div class="empty-state"><div class="empty-icon">📅</div>Keine HU-Daten</div>
+        <div id="timelineBody">
+          <div class="empty-state"><div class="empty-icon">📅</div>Noch keine HU-Daten.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <div class="section-title">Aktive Nutzer</div>
+          <div class="section-count" id="topCount">–</div>
+        </div>
+        <div id="topKzBody">
+          <div class="empty-state"><div class="empty-icon">🔍</div>Noch keine Daten.</div>
         </div>
       </div>
     </div>
@@ -514,135 +647,152 @@
   </div>
 </main>
 
+<!-- FOOTER -->
+<div class="dash-footer">
+  <img src="https://uri2503.github.io/auto_check_hu/gtue-logo.jpeg" alt="GTÜ">
+  <div class="dash-footer-text" id="footerStation">GTÜ Kfz-Prüfservice · Partner Dashboard</div>
+  <div class="dash-footer-powered">Powered by <span>Riedel Classics</span> Digital · Wernau</div>
+</div>
+
 <script>
-// ── CONFIG ──
-var SUPABASE_URL     = 'https://ysqzdqazcgyuzdorauiq.supabase.co';
+var SUPABASE_URL      = 'https://ysqzdqazcgyuzdorauiq.supabase.co';
 var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlzcXpkcWF6Y2d5dXpkb3JhdWlxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5ODM0NzcsImV4cCI6MjA5NTU1OTQ3N30.u5cbSVniUl5Zvlf2rdpnjtvDyKvv9csmPwvdtnEwWzE';
 
-var PARTNER_NAMES = {
-  station1: 'GTÜ Kfz-Prüfservice Oberboihingen · Steffen Höhn',
-  station2: 'Beispiel-Station 2'
+var PARTNER_INFO = {
+  station1: { name: 'GTÜ Kfz-Prüfservice Oberboihingen', sub: 'Steffen Höhn · GTÜ-Vertragspartner' }
 };
 
 var params    = new URLSearchParams(window.location.search);
 var partnerId = params.get('partner') || 'station1';
+var info      = PARTNER_INFO[partnerId] || { name: partnerId, sub: 'Partner' };
 
-document.getElementById('stationLabel').innerHTML =
-  '<strong>' + (PARTNER_NAMES[partnerId] || partnerId) + '</strong>';
+document.getElementById('stationName').textContent = info.name;
+document.getElementById('footerStation').textContent = info.name + ' · Partner Dashboard';
 
-// ── STATE ──
-var allLeads   = [];
+var allLeads    = [];
 var activeFilter = 'all';
 
-// ── SUPABASE FETCH ──
-function fetchLeads() {
+// ── FETCH ──
+function loadData() {
   var url = SUPABASE_URL + '/rest/v1/hu_leads'
     + '?partner_id=eq.' + encodeURIComponent(partnerId)
-    + '&order=created_at.desc'
-    + '&limit=200';
+    + '&order=created_at.desc&limit=500';
 
-  return fetch(url, {
-    headers: {
-      'apikey': SUPABASE_ANON_KEY,
-      'Authorization': 'Bearer ' + SUPABASE_ANON_KEY
-    }
-  }).then(function(r) {
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
+  fetch(url, {
+    headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY }
+  })
+  .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(function(rows) {
+    allLeads = rows;
+    hideError();
+    document.getElementById('lastUpdate').textContent =
+      new Date().toLocaleTimeString('de-DE', { hour:'2-digit', minute:'2-digit' });
+    renderFunnel(rows);
+    renderLeads(rows, activeFilter);
+    renderTimeline(rows);
+    renderTopKz(rows);
+  })
+  .catch(function(err) {
+    showError('Verbindungsfehler: ' + err.message);
   });
-}
-
-// ── MAIN LOAD ──
-function loadData() {
-  fetchLeads()
-    .then(function(rows) {
-      allLeads = rows;
-      hideError();
-      renderFunnel(rows);
-      renderLeads(rows, activeFilter);
-      renderTimeline(rows);
-    })
-    .catch(function(err) {
-      showError('Verbindungsfehler: ' + err.message + ' — Supabase RLS prüfen (anon SELECT Policy fehlt).');
-    });
 }
 
 // ── FUNNEL ──
 function renderFunnel(rows) {
-  // Eindeutige KZ pro Event (pro KZ zählt das höchste Event)
-  var kzMap = {};
+  // Checks pro KZ zählen
+  var kzChecks = {};
+  var kzBestEvent = {};
+  var rank = { opened:1, checked:2, booked:3 };
+
   rows.forEach(function(r) {
     var kz = r.kennzeichen;
-    var ev = r.event;
-    var rank = { opened: 1, checked: 2, booked: 3 };
-    if (!kzMap[kz] || rank[ev] > rank[kzMap[kz]]) kzMap[kz] = ev;
+    kzChecks[kz] = (kzChecks[kz] || 0) + 1;
+    if (!kzBestEvent[kz] || rank[r.event] > rank[kzBestEvent[kz]]) {
+      kzBestEvent[kz] = r.event;
+    }
   });
 
-  var opened = 0, checked = 0, booked = 0;
-  Object.values(kzMap).forEach(function(ev) {
-    if (ev === 'opened')  opened++;
-    if (ev === 'checked') { opened++; checked++; }
-    if (ev === 'booked')  { opened++; checked++; booked++; }
+  var opened=0, checked=0, booked=0, repeat=0;
+  Object.keys(kzBestEvent).forEach(function(kz) {
+    var ev = kzBestEvent[kz];
+    if (ev==='opened')  opened++;
+    if (ev==='checked') { opened++; checked++; }
+    if (ev==='booked')  { opened++; checked++; booked++; }
+    if (kzChecks[kz] > 1) repeat++;
   });
 
-  document.getElementById('cntOpened').textContent  = opened;
-  document.getElementById('cntChecked').textContent = checked;
-  document.getElementById('cntBooked').textContent  = booked;
+  var total = opened || 1;
+  set('cntOpened',  opened);
+  set('cntChecked', checked);
+  set('cntBooked',  booked);
+  set('cntRepeat',  repeat);
 
-  var rC = opened > 0 ? Math.round(checked / opened * 100) : 0;
-  var rB = checked > 0 ? Math.round(booked / checked * 100) : 0;
+  var rC = Math.round(checked/total*100);
+  var rB = checked > 0 ? Math.round(booked/checked*100) : 0;
+  var rR = Math.round(repeat/total*100);
 
-  document.getElementById('rateChecked').textContent = rC + ' %';
-  document.getElementById('rateBooked').textContent  = rB + ' %';
-  document.getElementById('rateChecked').className = 'funnel-rate' + (rC >= 50 ? ' good' : '');
-  document.getElementById('rateBooked').className  = 'funnel-rate' + (rB >= 30 ? ' good' : '');
+  setRate('rateChecked', rC);
+  setRate('rateBooked',  rB);
 
-  document.getElementById('barChecked').style.width = (opened > 0 ? (checked/opened*100) : 0) + '%';
-  document.getElementById('barBooked').style.width  = (opened > 0 ? (booked/opened*100) : 0) + '%';
+  pct('barChecked', checked/total*100);
+  pct('barBooked',  booked/total*100);
+  pct('barRepeat',  repeat/total*100);
 }
 
-// ── LEADS TABELLE ──
+function set(id, val) { document.getElementById(id).textContent = val; }
+function setRate(id, val) {
+  var el = document.getElementById(id);
+  el.textContent = val + ' %';
+  el.className = 'funnel-rate' + (val >= 40 ? ' good' : '');
+}
+function pct(id, val) { document.getElementById(id).style.width = Math.min(val,100) + '%'; }
+
+// ── LEADS ──
 function setFilter(f, btn) {
   activeFilter = f;
-  document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
   btn.classList.add('active');
   renderLeads(allLeads, f);
 }
 
 function renderLeads(rows, filter) {
-  var filtered = filter === 'all' ? rows : rows.filter(function(r) { return r.event === filter; });
+  // Checks pro KZ für Badge
+  var kzChecks = {};
+  rows.forEach(function(r){ kzChecks[r.kennzeichen] = (kzChecks[r.kennzeichen]||0)+1; });
+
+  var filtered = filter==='all' ? rows : rows.filter(function(r){ return r.event===filter; });
   document.getElementById('leadsCount').textContent = filtered.length;
 
-  if (filtered.length === 0) {
+  if (!filtered.length) {
     document.getElementById('leadsBody').innerHTML =
-      '<div class="empty-state"><div class="empty-icon">🔍</div>Noch keine Einträge für diesen Filter.</div>';
+      '<div class="empty-state"><div class="empty-icon">🔍</div>Keine Einträge für diesen Filter.</div>';
     return;
   }
 
-  var html = '<table class="leads-table">';
-  html += '<thead><tr><th>Kennzeichen</th><th>Status</th><th>HU fällig</th><th>Uhrzeit</th></tr></thead><tbody>';
+  var evLabel = { opened:'Geöffnet', checked:'Abgeschlossen', booked:'Terminanfrage' };
+  var html = '<table class="leads-table"><thead><tr>'
+    + '<th>Kennzeichen</th><th>Checks</th><th>Status</th><th>HU fällig</th><th>Zeit</th>'
+    + '</tr></thead><tbody>';
 
   filtered.forEach(function(r) {
     var d = new Date(r.created_at);
-    var timeStr = d.toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit' })
-      + ' ' + d.toLocaleTimeString('de-DE', { hour:'2-digit', minute:'2-digit' });
-
-    var evLabel = { opened: 'Geöffnet', checked: 'Abgeschlossen', booked: 'Terminanfrage' };
-    var huClass = '';
-    var huStr   = '—';
+    var t = d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})
+          + ' ' + d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+    var cnt = kzChecks[r.kennzeichen] || 1;
+    var badgeClass = cnt >= 3 ? 'hot' : cnt >= 2 ? 'warm' : '';
+    var huClass='', huStr='—';
     if (r.hu_faellig) {
-      huStr = formatHuMonth(r.hu_faellig);
-      var monthsLeft = monthsUntil(r.hu_faellig);
-      if (monthsLeft <= 1)      huClass = 'jetzt';
-      else if (monthsLeft <= 3) huClass = 'bald';
+      huStr = fmtMonth(r.hu_faellig);
+      var ml = monthsLeft(r.hu_faellig);
+      huClass = ml<=1 ? 'jetzt' : ml<=3 ? 'bald' : '';
     }
-
-    html += '<tr>';
-    html += '<td><span class="kz-badge">' + esc(r.kennzeichen) + '</span></td>';
-    html += '<td><span class="event-pill ' + r.event + '">' + (evLabel[r.event] || r.event) + '</span></td>';
-    html += '<td><span class="hu-col ' + huClass + '">' + huStr + '</span></td>';
-    html += '<td class="time-col">' + timeStr + '</td>';
-    html += '</tr>';
+    html += '<tr>'
+      + '<td><span class="kz-badge">' + esc(r.kennzeichen) + '</span></td>'
+      + '<td><span class="checks-badge ' + badgeClass + '">' + cnt + '</span></td>'
+      + '<td><span class="event-pill ' + r.event + '">' + (evLabel[r.event]||r.event) + '</span></td>'
+      + '<td><span class="hu-col ' + huClass + '">' + huStr + '</span></td>'
+      + '<td class="time-col">' + t + '</td>'
+      + '</tr>';
   });
 
   html += '</tbody></table>';
@@ -651,53 +801,90 @@ function renderLeads(rows, filter) {
 
 // ── TIMELINE ──
 function renderTimeline(rows) {
-  var withHu = rows.filter(function(r) { return r.hu_faellig && r.event !== 'opened'; });
+  var withHu = rows.filter(function(r){ return r.hu_faellig; });
   document.getElementById('huCount').textContent = withHu.length + ' mit HU-Datum';
 
-  if (withHu.length === 0) {
+  if (!withHu.length) {
     document.getElementById('timelineBody').innerHTML =
       '<div class="empty-state"><div class="empty-icon">📅</div>Noch keine HU-Daten erfasst.</div>';
     return;
   }
 
-  // Gruppieren nach Monat
   var buckets = {};
-  withHu.forEach(function(r) {
-    var m = r.hu_faellig.substring(0, 7); // YYYY-MM
-    buckets[m] = (buckets[m] || 0) + 1;
+  withHu.forEach(function(r){
+    var m = r.hu_faellig.substring(0,7);
+    buckets[m] = (buckets[m]||0)+1;
   });
 
   var months = Object.keys(buckets).sort();
   var maxVal = Math.max.apply(null, Object.values(buckets));
-
   var html = '';
   months.forEach(function(m) {
-    var count = buckets[m];
-    var pct   = Math.round(count / maxVal * 100);
-    var label = formatHuMonth(m);
-    html += '<div class="timeline-item">';
-    html += '<div class="tl-month">' + label + '</div>';
-    html += '<div class="tl-bar-wrap"><div class="tl-bar" style="width:' + pct + '%"></div></div>';
-    html += '<div class="tl-count">' + count + '</div>';
-    html += '</div>';
+    var c = buckets[m];
+    html += '<div class="timeline-item">'
+      + '<div class="tl-month">' + fmtMonth(m) + '</div>'
+      + '<div class="tl-bar-wrap"><div class="tl-bar" style="width:' + Math.round(c/maxVal*100) + '%"></div></div>'
+      + '<div class="tl-count">' + c + '</div>'
+      + '</div>';
   });
-
   document.getElementById('timelineBody').innerHTML = html;
 }
 
-// ── HELPERS ──
-function formatHuMonth(ym) {
-  if (!ym) return '—';
-  var parts = ym.split('-');
-  var months = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
-  return months[parseInt(parts[1], 10) - 1] + ' ' + parts[0];
+// ── TOP KZ (Wiederkehrende) ──
+function renderTopKz(rows) {
+  var kzData = {};
+  rows.forEach(function(r) {
+    var kz = r.kennzeichen;
+    if (!kzData[kz]) kzData[kz] = { cnt:0, lastEvent:'opened', lastSeen: r.created_at };
+    kzData[kz].cnt++;
+    var rank={opened:1,checked:2,booked:3};
+    if (rank[r.event] > rank[kzData[kz].lastEvent]) kzData[kz].lastEvent = r.event;
+    if (r.created_at > kzData[kz].lastSeen) kzData[kz].lastSeen = r.created_at;
+  });
+
+  var sorted = Object.keys(kzData)
+    .map(function(kz){ return { kz:kz, cnt:kzData[kz].cnt, ev:kzData[kz].lastEvent, seen:kzData[kz].lastSeen }; })
+    .sort(function(a,b){ return b.cnt - a.cnt; })
+    .slice(0, 10);
+
+  document.getElementById('topCount').textContent = sorted.length + ' Fahrzeuge';
+
+  if (!sorted.length) {
+    document.getElementById('topKzBody').innerHTML =
+      '<div class="empty-state"><div class="empty-icon">🚗</div>Noch keine Daten.</div>';
+    return;
+  }
+
+  var evLabel={opened:'Geöffnet',checked:'Abgeschlossen',booked:'Terminanfrage'};
+  var html = '<table class="leads-table"><thead><tr>'
+    + '<th>Kennzeichen</th><th>Checks</th><th>Status</th>'
+    + '</tr></thead><tbody>';
+
+  sorted.forEach(function(d) {
+    var badgeClass = d.cnt>=3?'hot':d.cnt>=2?'warm':'';
+    html += '<tr>'
+      + '<td><span class="kz-badge">' + esc(d.kz) + '</span></td>'
+      + '<td><span class="checks-badge ' + badgeClass + '">' + d.cnt + '</span></td>'
+      + '<td><span class="event-pill ' + d.ev + '">' + (evLabel[d.ev]||d.ev) + '</span></td>'
+      + '</tr>';
+  });
+
+  html += '</tbody></table>';
+  document.getElementById('topKzBody').innerHTML = html;
 }
 
-function monthsUntil(ym) {
-  var now   = new Date();
-  var parts = ym.split('-');
-  var target = new Date(parseInt(parts[0],10), parseInt(parts[1],10) - 1, 1);
-  return (target.getFullYear() - now.getFullYear()) * 12 + (target.getMonth() - now.getMonth());
+// ── HELPERS ──
+function fmtMonth(ym) {
+  if (!ym) return '—';
+  var p = ym.split('-');
+  var m = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+  return m[parseInt(p[1],10)-1] + ' ' + p[0];
+}
+
+function monthsLeft(ym) {
+  var now=new Date(), p=ym.split('-');
+  var t=new Date(parseInt(p[0],10), parseInt(p[1],10)-1, 1);
+  return (t.getFullYear()-now.getFullYear())*12+(t.getMonth()-now.getMonth());
 }
 
 function esc(s) {
@@ -705,19 +892,13 @@ function esc(s) {
 }
 
 function showError(msg) {
-  var el = document.getElementById('errorBanner');
-  el.textContent = '⚠️ ' + msg;
-  el.style.display = 'block';
+  var el=document.getElementById('errorBanner');
+  el.textContent='⚠️ '+msg; el.style.display='block';
 }
 
-function hideError() {
-  document.getElementById('errorBanner').style.display = 'none';
-}
+function hideError() { document.getElementById('errorBanner').style.display='none'; }
 
-// ── START ──
 loadData();
-
-// Auto-Refresh alle 60 Sekunden
 setInterval(loadData, 60000);
 </script>
 </body>
